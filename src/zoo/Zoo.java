@@ -4,7 +4,7 @@ public class Zoo {
     private Animal[] animals;
     private String name;
     private String city;
-    private final int nbrCages = 25;
+    private final int nbrCages = 3;  // Reduit a 3 pour tester
     private int nbrAnimals;
 
     public Zoo(String name, String city) {
@@ -45,22 +45,31 @@ public class Zoo {
         return nbrAnimals >= nbrCages;
     }
 
-    public boolean addAnimal(Animal animal) {
+    // Instruction 32 et 33 : Modifier addAnimal avec exceptions
+    public void addAnimal(Animal animal) throws ZooFullException, InvalidAgeException {
+
+        // Verifier si le zoo est plein
         if (isZooFull()) {
-            System.out.println("Le zoo est plein");
-            return false;
+            throw new ZooFullException("Le zoo est plein, impossible d'ajouter un nouvel animal");
         }
 
+        // Verifier l'age de l'animal
+        if (animal.getAge() < 0) {
+            throw new InvalidAgeException("Age invalide : l'age ne peut pas etre negatif");
+        }
+
+        // Verifier si l'animal existe deja
         for (int i = 0; i < nbrAnimals; i++) {
             if (animals[i].getName().equals(animal.getName())) {
                 System.out.println("L'animal existe deja");
-                return false;
+                return;
             }
         }
 
+        // Ajouter l'animal
         animals[nbrAnimals] = animal;
         nbrAnimals++;
-        return true;
+        System.out.println(animal.getName() + " a ete ajoute avec succes");
     }
 
     public void displayAnimals() {
